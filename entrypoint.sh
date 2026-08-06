@@ -1,22 +1,14 @@
 #!/bin/sh
-set -e
 
-if [ ! -f .env ]; then
-  echo '==> No .env file found, creating from .env.example...'
-  cp .env.example .env
-fi
+# Ensure Laravel storage and cache directories exist
+mkdir -p storage/app/public \
+         storage/framework/cache/data \
+         storage/framework/sessions \
+         storage/framework/views \
+         storage/logs \
+         bootstrap/cache
 
-if [ ! -f vendor/autoload.php ]; then
-  echo '==> Installing Composer dependencies...'
-  composer install --no-interaction --prefer-dist --optimize-autoloader
-fi
-
-if [ ! -L public/storage ]; then
-  echo '==> Linking storage directory...'
-  php artisan storage:link --no-interaction || true
-fi
-
-# Ensure permissions on storage and bootstrap cache
-chmod -R 775 storage bootstrap/cache || true
+# Grant write permissions to storage and bootstrap/cache
+chmod -R 777 storage bootstrap/cache 2>/dev/null || true
 
 exec "$@"
