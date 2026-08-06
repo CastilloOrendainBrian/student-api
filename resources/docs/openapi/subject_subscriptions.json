@@ -1,0 +1,312 @@
+{
+  "paths": {
+    "/subject-subscriptions": {
+      "get": {
+        "summary": "Obtener lista paginada de materias por suscripción",
+        "description": "Retorna el listado de asociaciones entre materias y suscripciones.",
+        "tags": ["Subject Subscriptions"],
+        "parameters": [
+          {
+            "name": "subject_id",
+            "in": "query",
+            "required": false,
+            "description": "Filtro por ID de materia",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "query",
+            "required": false,
+            "description": "Filtro por ID de suscripción",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Número de página",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Elementos por página",
+            "schema": {
+              "type": "integer",
+              "default": 15
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectSubscriptionListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Asignar materia a una suscripción",
+        "description": "Crea una relación entre una materia y un plan de suscripción.",
+        "tags": ["Subject Subscriptions"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoreSubjectSubscriptionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Asociación creada exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectSubscriptionSingleResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error de validación"
+          }
+        }
+      }
+    },
+    "/subject-subscriptions/{id}": {
+      "get": {
+        "summary": "Obtener detalles de una suscripción de materia",
+        "description": "Retorna la información de la asignación por su ID.",
+        "tags": ["Subject Subscriptions"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID de la relación materia-suscripción",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Registro encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectSubscriptionSingleResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Registro no encontrado"
+          }
+        }
+      },
+      "put": {
+        "summary": "Actualizar suscripción de materia",
+        "description": "Actualiza la asignación existente entre materia y suscripción.",
+        "tags": ["Subject Subscriptions"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID de la relación materia-suscripción",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSubjectSubscriptionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Registro actualizado exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectSubscriptionSingleResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Registro no encontrado"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Eliminar suscripción de materia",
+        "description": "Elimina la asignación entre la materia y la suscripción.",
+        "tags": ["Subject Subscriptions"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID de la relación materia-suscripción",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Registro eliminado exitosamente"
+          },
+          "404": {
+            "description": "Registro no encontrado"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SubjectSubscription": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "subject_id": {
+            "type": "integer",
+            "example": 10
+          },
+          "subscription_id": {
+            "type": "integer",
+            "example": 5
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-08-05T20:00:00+00:00"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-08-05T20:00:00+00:00"
+          }
+        }
+      },
+      "StoreSubjectSubscriptionRequest": {
+        "type": "object",
+        "required": ["subject_id", "subscription_id"],
+        "properties": {
+          "subject_id": {
+            "type": "integer",
+            "example": 10
+          },
+          "subscription_id": {
+            "type": "integer",
+            "example": 5
+          }
+        }
+      },
+      "UpdateSubjectSubscriptionRequest": {
+        "type": "object",
+        "properties": {
+          "subject_id": {
+            "type": "integer",
+            "example": 10
+          },
+          "subscription_id": {
+            "type": "integer",
+            "example": 5
+          }
+        }
+      },
+      "SubjectSubscriptionSingleResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/SubjectSubscription"
+          },
+          "error": {
+            "type": "string",
+            "nullable": true,
+            "example": null
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "example": null
+          }
+        }
+      },
+      "SubjectSubscriptionListResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectSubscription"
+            }
+          },
+          "error": {
+            "type": "string",
+            "nullable": true,
+            "example": null
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer",
+                "example": 1
+              },
+              "per_page": {
+                "type": "integer",
+                "example": 15
+              },
+              "total": {
+                "type": "integer",
+                "example": 8
+              },
+              "last_page": {
+                "type": "integer",
+                "example": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

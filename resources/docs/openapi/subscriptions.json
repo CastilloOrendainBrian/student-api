@@ -1,0 +1,306 @@
+{
+  "paths": {
+    "/subscriptions": {
+      "get": {
+        "summary": "Obtener lista paginada de suscripciones",
+        "description": "Retorna un listado paginado de suscripciones con opción a filtrado por grado (grade).",
+        "tags": ["Subscriptions"],
+        "parameters": [
+          {
+            "name": "grade",
+            "in": "query",
+            "required": false,
+            "description": "Filtro por grado de la suscripción",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Número de página",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Elementos por página",
+            "schema": {
+              "type": "integer",
+              "default": 15
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscriptionListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Crear una nueva suscripción",
+        "description": "Registra un nuevo plan de suscripción en el sistema.",
+        "tags": ["Subscriptions"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoreSubscriptionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Suscripción creada exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscriptionSingleResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error de validación"
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscription_id}": {
+      "get": {
+        "summary": "Obtener detalles de una suscripción",
+        "description": "Retorna la información de una suscripción por su ID.",
+        "tags": ["Subscriptions"],
+        "parameters": [
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "ID de la suscripción",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Suscripción encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscriptionSingleResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Suscripción no encontrada"
+          }
+        }
+      },
+      "put": {
+        "summary": "Actualizar una suscripción",
+        "description": "Actualiza la información de una suscripción existente.",
+        "tags": ["Subscriptions"],
+        "parameters": [
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "ID de la suscripción",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSubscriptionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Suscripción actualizada exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscriptionSingleResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Suscripción no encontrada"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Eliminar una suscripción",
+        "description": "Realiza un borrado lógico (soft delete) de la suscripción.",
+        "tags": ["Subscriptions"],
+        "parameters": [
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "ID de la suscripción",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Suscripción eliminada exitosamente"
+          },
+          "404": {
+            "description": "Suscripción no encontrada"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Subscription": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "grade": {
+            "type": "string",
+            "example": "10th Grade"
+          },
+          "price": {
+            "type": "number",
+            "format": "float",
+            "example": 99.99
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-08-05T20:00:00+00:00"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-08-05T20:00:00+00:00"
+          }
+        }
+      },
+      "StoreSubscriptionRequest": {
+        "type": "object",
+        "required": ["grade", "price"],
+        "properties": {
+          "grade": {
+            "type": "string",
+            "example": "10th Grade"
+          },
+          "price": {
+            "type": "number",
+            "format": "float",
+            "example": 99.99
+          }
+        }
+      },
+      "UpdateSubscriptionRequest": {
+        "type": "object",
+        "properties": {
+          "grade": {
+            "type": "string",
+            "example": "10th Grade"
+          },
+          "price": {
+            "type": "number",
+            "format": "float",
+            "example": 99.99
+          }
+        }
+      },
+      "SubscriptionSingleResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/Subscription"
+          },
+          "error": {
+            "type": "string",
+            "nullable": true,
+            "example": null
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "example": null
+          }
+        }
+      },
+      "SubscriptionListResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Subscription"
+            }
+          },
+          "error": {
+            "type": "string",
+            "nullable": true,
+            "example": null
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer",
+                "example": 1
+              },
+              "per_page": {
+                "type": "integer",
+                "example": 15
+              },
+              "total": {
+                "type": "integer",
+                "example": 5
+              },
+              "last_page": {
+                "type": "integer",
+                "example": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

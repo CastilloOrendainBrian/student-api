@@ -1,0 +1,312 @@
+{
+  "paths": {
+    "/student-subscriptions": {
+      "get": {
+        "summary": "Obtener lista paginada de suscripciones de estudiantes",
+        "description": "Retorna el historial o asignaciones de suscripciones a estudiantes.",
+        "tags": ["Student Subscriptions"],
+        "parameters": [
+          {
+            "name": "student_id",
+            "in": "query",
+            "required": false,
+            "description": "Filtro por ID de estudiante",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "query",
+            "required": false,
+            "description": "Filtro por ID de suscripción",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Número de página",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Elementos por página",
+            "schema": {
+              "type": "integer",
+              "default": 15
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentSubscriptionListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Asignar suscripción a un estudiante",
+        "description": "Crea una relación/asociación entre un estudiante y una suscripción.",
+        "tags": ["Student Subscriptions"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoreStudentSubscriptionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Asociación creada exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentSubscriptionSingleResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error de validación"
+          }
+        }
+      }
+    },
+    "/student-subscriptions/{id}": {
+      "get": {
+        "summary": "Obtener detalles de una suscripción de estudiante",
+        "description": "Retorna la información de la asignación por su ID.",
+        "tags": ["Student Subscriptions"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID de la relación estudiante-suscripción",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Registro encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentSubscriptionSingleResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Registro no encontrado"
+          }
+        }
+      },
+      "put": {
+        "summary": "Actualizar suscripción de estudiante",
+        "description": "Actualiza la asignación existente de estudiante y suscripción.",
+        "tags": ["Student Subscriptions"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID de la relación estudiante-suscripción",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStudentSubscriptionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Registro actualizado exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentSubscriptionSingleResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Registro no encontrado"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Eliminar suscripción de estudiante",
+        "description": "Elimina la asignación entre el estudiante y la suscripción.",
+        "tags": ["Student Subscriptions"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID de la relación estudiante-suscripción",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Registro eliminado exitosamente"
+          },
+          "404": {
+            "description": "Registro no encontrado"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "StudentSubscription": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "student_id": {
+            "type": "integer",
+            "example": 2
+          },
+          "subscription_id": {
+            "type": "integer",
+            "example": 5
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-08-05T20:00:00+00:00"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-08-05T20:00:00+00:00"
+          }
+        }
+      },
+      "StoreStudentSubscriptionRequest": {
+        "type": "object",
+        "required": ["student_id", "subscription_id"],
+        "properties": {
+          "student_id": {
+            "type": "integer",
+            "example": 2
+          },
+          "subscription_id": {
+            "type": "integer",
+            "example": 5
+          }
+        }
+      },
+      "UpdateStudentSubscriptionRequest": {
+        "type": "object",
+        "properties": {
+          "student_id": {
+            "type": "integer",
+            "example": 2
+          },
+          "subscription_id": {
+            "type": "integer",
+            "example": 5
+          }
+        }
+      },
+      "StudentSubscriptionSingleResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/StudentSubscription"
+          },
+          "error": {
+            "type": "string",
+            "nullable": true,
+            "example": null
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "example": null
+          }
+        }
+      },
+      "StudentSubscriptionListResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StudentSubscription"
+            }
+          },
+          "error": {
+            "type": "string",
+            "nullable": true,
+            "example": null
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer",
+                "example": 1
+              },
+              "per_page": {
+                "type": "integer",
+                "example": 15
+              },
+              "total": {
+                "type": "integer",
+                "example": 12
+              },
+              "last_page": {
+                "type": "integer",
+                "example": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

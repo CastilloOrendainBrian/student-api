@@ -1,0 +1,50 @@
+services:
+  laravel-last-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: laravel-last-app:latest
+    restart: unless-stopped
+    container_name: laravel-last-app
+    working_dir: /var/www/html
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      HOME: /tmp
+    depends_on:
+      laravel-last-db:
+        condition: service_healthy
+    networks:
+      - laravel-last
+
+  laravel-last-db:
+    image: postgres:16-alpine
+    container_name: laravel-last-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: laravel-last
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - laravel-last-pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d laravel-last"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - laravel-last
+
+volumes:
+  laravel-last-pgdata:
+
+networks:
+  laravel-last:
+    driver: bridge
