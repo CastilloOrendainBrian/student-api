@@ -35,8 +35,8 @@ services:
 
   laravel-last-web:
     build:
-      context: ./docker/nginx
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: docker/nginx/Dockerfile
     image: laravel-last-web:latest
     container_name: laravel-last-web
     restart: unless-stopped
