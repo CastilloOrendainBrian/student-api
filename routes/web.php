@@ -16,7 +16,7 @@ Route::get('/openapi.json', function () {
         ],
         'servers' => [
             [
-                'url' => url('/api'),
+                'url' => '/api',
                 'description' => 'Servidor Principal',
             ],
         ],
