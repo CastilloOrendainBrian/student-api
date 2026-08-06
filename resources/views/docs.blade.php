@@ -14,7 +14,7 @@
 <body>
     <script
         id="api-reference"
-        data-url="{{ asset('openapi.json') }}"></script>
+        data-url="/openapi.json"></script>
     <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
 </body>
 </html>
