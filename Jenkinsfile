@@ -11,7 +11,7 @@ pipeline {
         stage('Prepare environment') {
             steps {
                 withCredentials([
-                    file(credentialsId: 'LARAVEL_BACKEND_ENV', variable: 'SECRET_ENV')
+                    file(credentialsId: 'STUDENT_API_ENV', variable: 'SECRET_ENV')
                 ]) {
                     sh '''
                         cp "$SECRET_ENV" .env
