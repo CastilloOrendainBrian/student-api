@@ -22,6 +22,9 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
+# Copy application files directly into image for production
+COPY . /var/www/html
+
 EXPOSE 9000
 
 COPY entrypoint.sh /entrypoint.sh

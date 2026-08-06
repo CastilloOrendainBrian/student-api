@@ -27,8 +27,6 @@ services:
     container_name: laravel-last-app
     restart: unless-stopped
     working_dir: /var/www/html
-    volumes:
-      - ./:/var/www/html
     depends_on:
       laravel-last-db:
         condition: service_healthy
@@ -44,8 +42,6 @@ services:
     restart: unless-stopped
     ports:
       - "${APP_PORT:-8001}:80"
-    volumes:
-      - ./:/var/www/html:ro
     depends_on:
       - laravel-last-app
     networks:
